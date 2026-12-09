@@ -10,4 +10,10 @@ import { join } from 'node:path';
 
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-writeFileSync(join(OUTPUT_DIR, 'entry.txt'), 'I failed this CAPTCHA twice because I kept clicking the traffic lights my late grandmother used to point at on walks.');
+// The entry, kept in a single named constant so the exact bytes written are
+// defined once and reused: one sentence, 21 words (limit 25), 117 chars
+// (limit 1-250). Do not edit the wording; it is the submitted entry text.
+const ENTRY =
+  'I failed this CAPTCHA twice because I kept clicking the traffic lights my late grandmother used to point at on walks.';
+
+writeFileSync(join(OUTPUT_DIR, 'entry.txt'), ENTRY);
